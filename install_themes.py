@@ -263,13 +263,13 @@ def main():
     p = argparse.ArgumentParser(
         description="Install Trilium themes (.css files) on a Trilium server.",
         epilog="Examples:\n"
-               "  install_themes.py --server URL --token T                 # themes next to this script\n"
+               "  install_themes.py --server URL --token T                 # every theme in this repository\n"
                "  install_themes.py ~/my-themes --server URL --token T     # every .css in a folder\n"
                "  install_themes.py ~/a ~/b/x.css --server URL --token T   # several folders and files\n"
                "  install_themes.py ~/themes -r --base next --server URL --token T",
         formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("paths", nargs="*", metavar="FOLDER_OR_FILE",
-                   help="folders of themes and/or individual .css files (default: the folder this script is in)")
+                   help="folders of themes and/or individual .css files (default: every theme in this repository)")
     p.add_argument("--server", required=True, help="Trilium server URL, e.g. https://trilium.example.com")
     p.add_argument("--token", default=os.environ.get("TRILIUM_ETAPI_TOKEN"),
                    help="ETAPI token (or set TRILIUM_ETAPI_TOKEN)")
@@ -285,7 +285,13 @@ def main():
     if not args.token:
         p.error("an ETAPI token is required: pass --token or set TRILIUM_ETAPI_TOKEN")
 
-    sources = args.paths or ([args.themes_dir] if args.themes_dir else [str(here)])
+    if args.paths:
+        sources = args.paths
+    elif args.themes_dir:
+        sources = [args.themes_dir]
+    else:
+        # No folder given: install everything in this repository, subfolders included
+        sources, args.recursive = [str(here)], True
     default_base = KEEP if args.base is None else (None if args.base == "none" else args.base)
     themes = [t for t in (read_theme(f, default_base) for f in collect_files(sources, args.recursive)) if t]
 

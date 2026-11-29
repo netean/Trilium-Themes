@@ -11,11 +11,11 @@
 :root {
     --theme-style: dark;
 
-    --main-font-family: "IBM Plex Mono", "JetBrains Mono", JetBrainsLight, "DejaVu Sans Mono", monospace;
+    --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
     --main-font-size: 13.5px;
     --tree-font-family: var(--main-font-family);
     --tree-font-size: 12.5px;
-    --detail-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --detail-font-family: var(--main-font-family);
     --detail-font-size: 15px;
     --monospace-font-family: "IBM Plex Mono", "JetBrains Mono", JetBrainsLight, "DejaVu Sans Mono", monospace;
     --monospace-font-size: 13px;

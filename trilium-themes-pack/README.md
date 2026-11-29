@@ -28,9 +28,7 @@ When adding the label in the note's Owned Attributes, type `#appTheme=abyssal-bi
 
 ## Fonts
 
-- **Vellum & Ink** and **Velvet & Aubergine** set note text in **Newsreader**, an editorial serif. It is embedded in those two theme files (SIL Open Font License 1.1), so it works on every client, offline too, without installing anything.
-- Code and the monospace themes use JetBrains Mono when it's installed, otherwise the copy that ships with Trilium.
-- If a theme's fonts don't change, turn off **Override theme fonts** in Options → Appearance.
+Every theme uses sans-serif fonts: your system's own interface font (San Francisco on macOS, Segoe UI on Windows, Roboto or Noto Sans on Linux and Android), with JetBrains Mono for code. If a theme's fonts don't change, turn off **Override theme fonts** in Options → Appearance.
 
 ## Installing
 

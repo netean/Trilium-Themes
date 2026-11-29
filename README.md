@@ -1,14 +1,14 @@
 # Trilium-Themes
-Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium).
+Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium). All theme files are in `trilium-themes-pack/`, which has its own README for the nine pack themes. Every theme uses sans-serif fonts.
 
 | File | `#appTheme=` | `#appThemeBase=` | What it is |
 |---|---|---|---|
-| `cupertino-light.css` | `cupertino-light` | `next-light` | Light theme modelled on the Obsidian [Cupertino](https://github.com/svnaxis/obsidian-cupertino) theme (macOS look) |
-| `cupertino-dark.css` | `cupertino-dark` | `next-dark` | Dark version of the same |
-| `cupertino-sandstone.css` | `cupertino-sandstone` | `next-light` | Cupertino with warm off-white paper tones, a terracotta accent and plum tags |
-| `cupertino-verdigris.css` | `cupertino-verdigris` | `next-dark` | Cupertino in deep blue-green, like weathered copper, with brass accents |
-| `default-light.css` | `default-light` | `next-light` | Every colour variable from Trilium's built-in light theme, ready to edit |
-| `default-dark.css` | `default-dark` | `next-dark` | Every colour variable from Trilium's built-in dark theme, ready to edit |
+| `trilium-themes-pack/cupertino-light.css` | `cupertino-light` | `next-light` | Light theme modelled on the Obsidian [Cupertino](https://github.com/svnaxis/obsidian-cupertino) theme (macOS look) |
+| `trilium-themes-pack/cupertino-dark.css` | `cupertino-dark` | `next-dark` | Dark version of the same |
+| `trilium-themes-pack/cupertino-sandstone.css` | `cupertino-sandstone` | `next-light` | Cupertino with warm off-white paper tones, a terracotta accent and plum tags |
+| `trilium-themes-pack/cupertino-verdigris.css` | `cupertino-verdigris` | `next-dark` | Cupertino in deep blue-green, like weathered copper, with brass accents |
+| `trilium-themes-pack/default-light.css` | `default-light` | `next-light` | Every colour variable from Trilium's built-in light theme, ready to edit |
+| `trilium-themes-pack/default-dark.css` | `default-dark` | `next-dark` | Every colour variable from Trilium's built-in dark theme, ready to edit |
 
 ## Installing on a Trilium server (all themes at once)
 

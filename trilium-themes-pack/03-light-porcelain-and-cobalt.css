@@ -11,7 +11,7 @@
 :root {
     --theme-style: light;
 
-    --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
     --main-font-size: 14px;
     --tree-font-family: var(--main-font-family);
     --tree-font-size: 13.5px;
