@@ -115,6 +115,28 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "theme"
 
 
+def header_title(header, loose=True):
+    """Find a readable theme name in a header comment.
+
+    Prefers an explicit "Theme: Name" (or "Name:" / "Title:") line, otherwise the
+    first line with real words in it. Decorative lines such as "=====" and setup
+    instructions are skipped.
+    """
+    lines = [l.strip().strip("/*").strip() for l in header.splitlines()]
+    lines = [l for l in lines if re.search(r"[A-Za-z]", l)]
+    for l in lines:
+        m = re.match(r"(?:theme|name|title)\s*:\s*(.+)", l, re.I)
+        if m:
+            return m.group(1).strip()
+    if not loose:
+        return None
+    for l in lines:
+        if "#appTheme" in l or re.match(r"(?:\d+\.|install|setup|usage|category)", l, re.I):
+            continue
+        return re.split(r"\s+(?:—|-)\s+|\s+for Trilium", l)[0].strip() or None
+    return None
+
+
 def read_theme(path, default_base=None):
     """Work out a theme's name, base and title.
 
@@ -132,10 +154,7 @@ def read_theme(path, default_base=None):
     base = re.search(r"#appThemeBase=([^\s*]+)", header)
     from_header = bool(name)
 
-    title = path.stem.replace("-", " ").replace("_", " ").title()
-    lines = [l.strip(" *") for l in header.splitlines() if l.strip(" */")]
-    if from_header and lines:
-        title = re.split(r"\s+(?:—|-)\s+|\s+for Trilium", lines[0])[0].strip() or title
+    title = header_title(header, loose=from_header) or re.sub(r"^\d+[-_ ]+", "", path.stem).replace("-", " ").replace("_", " ").title()
 
     theme_name = name.group(1) if name else slugify(path.stem)
     # Note title = readable name + the theme name Trilium uses (#appTheme), e.g.
@@ -143,7 +162,8 @@ def read_theme(path, default_base=None):
     # Options -> Appearance -> Theme.
     return {"file": str(path), "name": theme_name,
             "base": base.group(1) if base else default_base,
-            "title": f"{title} ({theme_name})", "css": css, "from_header": from_header}
+            "title": f"{title} · {theme_name}" if title.endswith(")") else f"{title} ({theme_name})",
+            "css": css, "from_header": from_header}
 
 
 def collect_files(sources, recursive):
