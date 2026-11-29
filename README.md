@@ -24,7 +24,7 @@ Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium).
    You can set `TRILIUM_ETAPI_TOKEN` instead of passing `--token`.
 3. In each client, open **Options → Appearance → Theme**, pick a theme and reload.
 
-The themes are stored as CSS notes under a **Trilium Themes** note at the top of the tree. Running the script again updates the existing theme notes instead of creating duplicates, so re-run it whenever you pull new versions.
+The themes are stored as CSS notes under a **Trilium Themes** note at the top of the tree. Each note is titled with the theme's readable name and its theme name, e.g. "Cupertino Sandstone (cupertino-sandstone)". Running the script again updates the existing theme notes instead of creating duplicates, so re-run it whenever you pull new versions.
 
 ### Installing a folder of themes
 

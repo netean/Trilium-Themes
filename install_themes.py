@@ -137,9 +137,13 @@ def read_theme(path, default_base=None):
     if from_header and lines:
         title = re.split(r"\s+(?:—|-)\s+|\s+for Trilium", lines[0])[0].strip() or title
 
-    return {"file": str(path), "name": name.group(1) if name else slugify(path.stem),
+    theme_name = name.group(1) if name else slugify(path.stem)
+    # Note title = readable name + the theme name Trilium uses (#appTheme), e.g.
+    # "Cupertino Sandstone (cupertino-sandstone)". Trilium shows this title in
+    # Options -> Appearance -> Theme.
+    return {"file": str(path), "name": theme_name,
             "base": base.group(1) if base else default_base,
-            "title": title, "css": css, "from_header": from_header}
+            "title": f"{title} ({theme_name})", "css": css, "from_header": from_header}
 
 
 def collect_files(sources, recursive):
@@ -211,9 +215,10 @@ def install(api, theme, folder_id, dry_run):
         if not dry_run:
             api.put_content(note["noteId"], theme["css"])
             if note.get("title") != theme["title"]:
+                print(f"    title: {note.get('title')!r} -> {theme['title']!r}")
                 api.patch_note(note["noteId"], {"title": theme["title"]})
     else:
-        print(f"Creating  {theme['name']:<22} ({Path(theme['file']).name})")
+        print(f"Creating  {theme['name']:<22} ({Path(theme['file']).name})  title: {theme['title']!r}")
         if dry_run:
             note = {"noteId": "<new>", "attributes": []}
         else:
