@@ -15,7 +15,7 @@ give me multiple examples of light and dark themes and give me a few radical the
 
 | File | `#appTheme=` | `#appThemeBase=` | What it is |
 |---|---|---|---|
-| `trilium-themes-pack/cupertino-light.css` | `cupertino-light` | `next-light` | Light theme modelled on the Obsidian [Cupertino](https://github.com/svnaxis/obsidian-cupertino) theme (macOS look) |
+| `trilium-themes-pack/cupertino-light.css` | `cupertino-light` | `next-light` | Light theme modelled on the Obsidian [Cupertino](https://github.com/svnaxis/obsidian-cupertino) theme by Alexis C ([svnaxis](https://github.com/svnaxis)) (macOS look) |
 | `trilium-themes-pack/cupertino-dark.css` | `cupertino-dark` | `next-dark` | Dark version of the same |
 | `trilium-themes-pack/cupertino-sandstone.css` | `cupertino-sandstone` | `next-light` | Cupertino with warm off-white paper tones, a terracotta accent and plum tags |
 | `trilium-themes-pack/cupertino-verdigris.css` | `cupertino-verdigris` | `next-dark` | Cupertino in deep blue-green, like weathered copper, with brass accents |
@@ -102,3 +102,19 @@ Every theme in `trilium-themes-pack/`. These come from a mock-up page drawn with
 | ![Amber CRT Phosphor (1983) (Radical)](screenshots/amber-crt-phosphor.png) | ![Neo-Brutalist Zine (Radical)](screenshots/neo-brutalist-zine.png) |
 | **Blueprint Cyanotype (Radical)** (`blueprint-cyanotype`) |  |
 | ![Blueprint Cyanotype (Radical)](screenshots/blueprint-cyanotype.png) |  |
+
+## Credits
+
+### Cupertino for Obsidian
+
+The four Cupertino themes here (Light, Dark, Sandstone and Verdigris) are modelled on **[Cupertino](https://github.com/svnaxis/obsidian-cupertino)**, the Obsidian theme created by **Alexis C** ([svnaxis](https://github.com/svnaxis)). It was named Best Theme in Obsidian's Gems of the Year 2024.
+
+- Original theme: [github.com/svnaxis/obsidian-cupertino](https://github.com/svnaxis/obsidian-cupertino)
+- In Obsidian: [community.obsidian.md/themes/cupertino](https://community.obsidian.md/themes/cupertino)
+- Support the author: [buymeacoffee.com/svnaxis](https://www.buymeacoffee.com/svnaxis)
+
+These are Trilium ports written from scratch, not copies of the original CSS. The colours, shapes, type and sidebar behaviour follow Cupertino's macOS look. Cupertino is released under the MIT licence, Copyright (c) 2026 svnaxis. All credit for the original design goes to its author. Please report problems with these Trilium versions here, not to the Cupertino project.
+
+### Trilium
+
+The Default Light and Default Dark themes are editable copies of the colour settings from Trilium's built-in themes, by the [TriliumNext](https://github.com/TriliumNext/Trilium) project (AGPL-3.0).
