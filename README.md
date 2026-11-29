@@ -8,7 +8,7 @@ Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium). All t
 
 
 > [!TIP]
-> mini Prompt
+> Original Gemini Prompt
 > can you mock up some new and different, but stylish themes for Trilium notes client.
 give me multiple examples of light and dark themes and give me a few radical themes 
 
