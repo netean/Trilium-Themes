@@ -1,17 +1,16 @@
 /* ============================================================================
  * Theme: Amber CRT Phosphor (1983) (Radical)
- * Category: Radical
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=amber-crt-phosphor
  *   3. Add label: #appThemeBase=dark
- *   4. Select "amber-crt-phosphor" in Options -> Appearance -> Theme (or reload).
+ *   4. Reload frontend (Ctrl+R) and select "amber-crt-phosphor" in Options -> Appearance.
  * ============================================================================ */
 
 :root {
     --theme-style: dark;
 
-    --main-font-family: "JetBrains Mono", "IBM Plex Mono", "Fira Code", monospace;
+    --main-font-family: "JetBrains Mono", "IBM Plex Mono", "Fira Code", "DejaVu Sans Mono", monospace;
     --main-font-size: 13px;
     --tree-font-family: var(--main-font-family);
     --tree-font-size: 12.5px;

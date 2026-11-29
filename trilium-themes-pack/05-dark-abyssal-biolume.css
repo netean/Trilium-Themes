@@ -1,23 +1,22 @@
 /* ============================================================================
  * Theme: Abyssal Biolume (Dark)
- * Category: Dark
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=abyssal-biolume
  *   3. Add label: #appThemeBase=dark
- *   4. Select "abyssal-biolume" in Options -> Appearance -> Theme (or reload).
+ *   4. Reload frontend (Ctrl+R) and select "abyssal-biolume" in Options -> Appearance.
  * ============================================================================ */
 
 :root {
     --theme-style: dark;
 
-    --main-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --main-font-size: 14px;
     --tree-font-family: var(--main-font-family);
     --tree-font-size: 13.5px;
-    --detail-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --detail-font-family: var(--main-font-family);
     --detail-font-size: 15px;
-    --monospace-font-family: "JetBrains Mono", "Fira Code", monospace;
+    --monospace-font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
     --monospace-font-size: 13px;
 
     /* Core Surfaces */
@@ -72,7 +71,8 @@
     --mermaid-theme: dark;
 }
 
-.note-detail-editable-text code {
+.note-detail-editable-text code,
+.note-detail-readonly-text code {
     background-color: #122436;
     color: #5eead4;
     padding: 2px 5px;

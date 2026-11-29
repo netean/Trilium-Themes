@@ -1,23 +1,22 @@
 /* ============================================================================
  * Theme: Celadon Mist (Light)
- * Category: Light
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=celadon-mist
  *   3. Add label: #appThemeBase=light
- *   4. Select "celadon-mist" in Options -> Appearance -> Theme (or reload).
+ *   4. Reload frontend (Ctrl+R) and select "celadon-mist" in Options -> Appearance.
  * ============================================================================ */
 
 :root {
     --theme-style: light;
 
-    --main-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --main-font-size: 14px;
     --tree-font-family: var(--main-font-family);
     --tree-font-size: 13.5px;
-    --detail-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --detail-font-family: var(--main-font-family);
     --detail-font-size: 15px;
-    --monospace-font-family: "JetBrains Mono", "Fira Code", monospace;
+    --monospace-font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
     --monospace-font-size: 13px;
 
     /* Core Surfaces */
@@ -72,11 +71,14 @@
     --mermaid-theme: forest;
 }
 
-.note-detail-editable-text {
+.note-detail-editable-text,
+.note-detail-readonly-text,
+.ck-content {
     line-height: 1.68;
 }
 
-.note-detail-editable-text code {
+.note-detail-editable-text code,
+.note-detail-readonly-text code {
     background-color: #e4ede8;
     color: #1c4d3d;
     padding: 2px 5px;

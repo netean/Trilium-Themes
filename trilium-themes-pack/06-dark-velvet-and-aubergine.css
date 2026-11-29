@@ -1,23 +1,22 @@
 /* ============================================================================
  * Theme: Velvet & Aubergine (Dark)
- * Category: Dark
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=velvet-and-aubergine
  *   3. Add label: #appThemeBase=dark
- *   4. Select "velvet-and-aubergine" in Options -> Appearance -> Theme (or reload).
+ *   4. Reload frontend (Ctrl+R) and select "velvet-and-aubergine" in Options -> Appearance.
  * ============================================================================ */
 
 :root {
     --theme-style: dark;
 
-    --main-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --main-font-size: 14px;
     --tree-font-family: var(--main-font-family);
     --tree-font-size: 13.5px;
-    --detail-font-family: "Newsreader", Georgia, serif;
+    --detail-font-family: "Noto Serif", "Liberation Serif", "DejaVu Serif", Georgia, serif;
     --detail-font-size: 16px;
-    --monospace-font-family: "JetBrains Mono", "Fira Code", monospace;
+    --monospace-font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
     --monospace-font-size: 13px;
 
     /* Core Surfaces */
@@ -72,7 +71,10 @@
     --mermaid-theme: dark;
 }
 
-.note-detail-editable-text {
+.note-detail-editable-text,
+.note-detail-readonly-text,
+.ck-content {
+    font-family: var(--detail-font-family) !important;
     line-height: 1.72;
 }
 

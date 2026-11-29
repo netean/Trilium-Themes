@@ -1,23 +1,22 @@
 /* ============================================================================
  * Theme: Vellum & Ink (Light)
- * Category: Light
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=vellum-and-ink
  *   3. Add label: #appThemeBase=light
- *   4. Select "vellum-and-ink" in Options -> Appearance -> Theme (or reload).
+ *   4. Reload frontend (Ctrl+R) and select "vellum-and-ink" in Options -> Appearance.
  * ============================================================================ */
 
 :root {
     --theme-style: light;
 
-    --main-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --main-font-size: 14px;
     --tree-font-family: var(--main-font-family);
     --tree-font-size: 13.5px;
-    --detail-font-family: "Newsreader", "Literata", Georgia, "Times New Roman", serif;
+    --detail-font-family: "Noto Serif", "Liberation Serif", "DejaVu Serif", Georgia, "Times New Roman", serif;
     --detail-font-size: 16px;
-    --monospace-font-family: "JetBrains Mono", "Fira Code", monospace;
+    --monospace-font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
     --monospace-font-size: 13px;
 
     /* Core Surfaces */
@@ -72,20 +71,27 @@
     --mermaid-theme: neutral;
 }
 
-/* Editorial Polish */
-.note-detail-editable-text {
+/* Editorial Polish (Applied to both CKEditor & Read-Only views) */
+.note-detail-editable-text,
+.note-detail-readonly-text,
+.ck-content {
+    font-family: var(--detail-font-family) !important;
     line-height: 1.72;
     max-width: 74ch;
 }
 
 .note-detail-editable-text h1,
 .note-detail-editable-text h2,
-.note-detail-editable-text h3 {
+.note-detail-editable-text h3,
+.note-detail-readonly-text h1,
+.note-detail-readonly-text h2,
+.note-detail-readonly-text h3 {
     color: #1a1714;
     letter-spacing: -0.015em;
 }
 
-.note-detail-editable-text blockquote {
+.note-detail-editable-text blockquote,
+.note-detail-readonly-text blockquote {
     border-left: 3px solid #8c3b2b;
     background-color: #f5f1e8;
     padding: 10px 16px;
