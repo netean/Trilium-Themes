@@ -10,7 +10,28 @@ Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium).
 | `default-light.css` | `default-light` | `next-light` | Every colour variable from Trilium's built-in light theme, ready to edit |
 | `default-dark.css` | `default-dark` | `next-dark` | Every colour variable from Trilium's built-in dark theme, ready to edit |
 
-## Installing
+## Installing on a Trilium server (all themes at once)
+
+`install_themes.py` adds every theme in this repository to a Trilium server's database, so any client that uses that server can choose them. It needs Python 3 and nothing else.
+
+1. In Trilium, go to **Options → ETAPI** and create a token.
+2. Run:
+
+   ```bash
+   python3 install_themes.py --server https://your-trilium-server --token YOUR_ETAPI_TOKEN
+   ```
+
+   You can set `TRILIUM_ETAPI_TOKEN` instead of passing `--token`.
+3. In each client, open **Options → Appearance → Theme**, pick a theme and reload.
+
+The themes are stored as CSS notes under a **Trilium Themes** note at the top of the tree. Running the script again updates the existing theme notes instead of creating duplicates, so re-run it whenever you pull new versions.
+
+Options:
+
+- `--only cupertino-dark cupertino-light` installs just those themes.
+- `--dry-run` shows what would change without changing anything.
+
+## Installing one theme by hand
 
 1. In Trilium, create a new note and set its type to **Code → CSS**.
 2. Paste in one of the files.
