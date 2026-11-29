@@ -13,11 +13,11 @@
 
     --main-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --main-font-size: 14px;
-    --tree-font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    --tree-font-family: "JetBrains Mono", JetBrainsLight, "DejaVu Sans Mono", monospace;
     --tree-font-size: 12.5px;
     --detail-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --detail-font-size: 15.5px;
-    --monospace-font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    --monospace-font-family: "JetBrains Mono", JetBrainsLight, "DejaVu Sans Mono", monospace;
     --monospace-font-size: 13px;
 
     /* Core Surfaces */

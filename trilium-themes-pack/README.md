@@ -26,6 +26,12 @@ When adding the label in the note's Owned Attributes, type `#appTheme=abyssal-bi
 | `08-radical-neo-brutalist-zine.css` | Neo-Brutalist Zine (Radical) | `neo-brutalist-zine` | light |
 | `09-radical-blueprint-cyanotype.css` | Blueprint Cyanotype (Radical) | `blueprint-cyanotype` | dark |
 
+## Fonts
+
+- **Vellum & Ink** and **Velvet & Aubergine** set note text in **Newsreader**, an editorial serif. It is embedded in those two theme files (SIL Open Font License 1.1), so it works on every client, offline too, without installing anything.
+- Code and the monospace themes use JetBrains Mono when it's installed, otherwise the copy that ships with Trilium.
+- If a theme's fonts don't change, turn off **Override theme fonts** in Options → Appearance.
+
 ## Installing
 
 The quickest way is the install script in the parent folder, which adds every theme in this folder to your Trilium server:
