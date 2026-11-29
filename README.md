@@ -1,6 +1,10 @@
 # Trilium-Themes
 Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium). All theme files are in `trilium-themes-pack/`, which has its own README for the nine pack themes. Every theme uses sans-serif fonts.
 
+## These are a mixture of Claude created/ported themese (the ones from Obsidian) and a random selection of themes I asked Gemini 4 to create.
+(Gemini couldn't get the CSS to work AT ALL so I had to get Claude to fix all the errors)
+
+
 | File | `#appTheme=` | `#appThemeBase=` | What it is |
 |---|---|---|---|
 | `trilium-themes-pack/cupertino-light.css` | `cupertino-light` | `next-light` | Light theme modelled on the Obsidian [Cupertino](https://github.com/svnaxis/obsidian-cupertino) theme (macOS look) |
