@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Install (or update) every theme in this repository on a Trilium server.
+Install (or update) Trilium themes on a Trilium server: the themes in this
+repository by default, or any folders and .css files you name.
 
 Each *.css file becomes a CSS code note with its #appTheme and #appThemeBase
 labels, stored under a "Trilium Themes" note at the top of the tree. Because the
@@ -10,10 +11,18 @@ server can pick the themes in Options -> Appearance -> Theme.
 Running it again is safe: themes that already exist (matched by their #appTheme
 label) have their CSS and labels updated in place instead of being duplicated.
 
+Theme files from elsewhere don't need any special header: a file without
+"#appTheme=..." in its opening comment is installed under its file name
+(e.g. "My Theme.css" -> #appTheme=my-theme). Use --base to base those themes on
+Trilium's modern "next" theme; by default they use the legacy base, which is
+what most older community themes expect.
+
 Uses Trilium's ETAPI. Create a token in Trilium under Options -> ETAPI.
 
 Usage:
     python3 install_themes.py --server https://trilium.example.com --token <ETAPI token>
+    python3 install_themes.py ~/my-themes --server ... --token ...      (any folder of .css themes)
+    python3 install_themes.py ~/themes -r --base next --server ...      (include subfolders)
     TRILIUM_ETAPI_TOKEN=<token> python3 install_themes.py --server http://localhost:8080
     python3 install_themes.py --server ... --only cupertino-light cupertino-dark
     python3 install_themes.py --server ... --dry-run
@@ -34,6 +43,7 @@ from pathlib import Path
 FOLDER_LABEL = "triliumThemesFolder"
 FOLDER_TITLE = "Trilium Themes"
 CSS_MIME = "text/css"
+KEEP = object()  # leave an installed theme's #appThemeBase as it is
 
 
 class Etapi:
@@ -101,20 +111,56 @@ class Etapi:
         self.request("DELETE", f"/attributes/{attribute_id}")
 
 
-def read_theme(path):
-    """Pull the theme name, base and title out of the header comment of a theme file."""
-    css = path.read_text(encoding="utf-8")
-    header = css.split("*/", 1)[0]
-    name = re.search(r"#appTheme=(\S+)", header)
-    if not name:
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "theme"
+
+
+def read_theme(path, default_base=None):
+    """Work out a theme's name, base and title.
+
+    Uses the #appTheme / #appThemeBase lines in the file's header comment when
+    present (as in this repository's themes). Otherwise the name comes from the
+    file name and the base from --base, so any theme .css file can be installed.
+    """
+    try:
+        css = path.read_text(encoding="utf-8-sig")
+    except (UnicodeDecodeError, OSError) as e:
+        print(f"Skipping  {path} (could not read it as text: {e})")
         return None
-    base = re.search(r"#appThemeBase=(\S+)", header)
-    title = path.stem.replace("-", " ").title()
+    header = css.split("*/", 1)[0] if css.lstrip().startswith("/*") else ""
+    name = re.search(r"#appTheme=([^\s*]+)", header)
+    base = re.search(r"#appThemeBase=([^\s*]+)", header)
+    from_header = bool(name)
+
+    title = path.stem.replace("-", " ").replace("_", " ").title()
     lines = [l.strip(" *") for l in header.splitlines() if l.strip(" */")]
-    if lines:
+    if from_header and lines:
         title = re.split(r"\s+(?:—|-)\s+|\s+for Trilium", lines[0])[0].strip() or title
-    return {"file": path.name, "name": name.group(1), "base": base.group(1) if base else None,
-            "title": title, "css": css}
+
+    return {"file": str(path), "name": name.group(1) if name else slugify(path.stem),
+            "base": base.group(1) if base else default_base,
+            "title": title, "css": css, "from_header": from_header}
+
+
+def collect_files(sources, recursive):
+    """Turn the folders and files given on the command line into a list of .css files."""
+    files, seen = [], set()
+    for src in sources:
+        path = Path(src).expanduser()
+        if path.is_dir():
+            found = sorted(path.rglob("*.css") if recursive else path.glob("*.css"))
+            if not found:
+                print(f"Note: no .css files in {path}" + ("" if recursive else " (use --recursive for subfolders)"))
+        elif path.is_file():
+            found = [path]
+        else:
+            sys.exit(f"Not found: {path}")
+        for f in found:
+            key = f.resolve()
+            if key not in seen:
+                seen.add(key)
+                files.append(f)
+    return files
 
 
 def labels_of(note, name):
@@ -159,7 +205,7 @@ def install(api, theme, folder_id, dry_run):
     matches = [n for n in matches if any(a.get("value") == theme["name"] for a in labels_of(n, "appTheme"))]
     if matches:
         note = matches[0]
-        print(f"Updating  {theme['name']:<22} ({theme['file']}) note {note['noteId']}")
+        print(f"Updating  {theme['name']:<22} ({Path(theme['file']).name}) note {note['noteId']}")
         if len(matches) > 1:
             print(f"    note: {len(matches)} notes have #appTheme={theme['name']}; only the first is updated")
         if not dry_run:
@@ -167,23 +213,37 @@ def install(api, theme, folder_id, dry_run):
             if note.get("title") != theme["title"]:
                 api.patch_note(note["noteId"], {"title": theme["title"]})
     else:
-        print(f"Creating  {theme['name']:<22} ({theme['file']})")
+        print(f"Creating  {theme['name']:<22} ({Path(theme['file']).name})")
         if dry_run:
             note = {"noteId": "<new>", "attributes": []}
         else:
             note = api.create_note(folder_id, theme["title"], "code", theme["css"], CSS_MIME)
             note = api.get_note(note["noteId"])
     sync_label(api, note, "appTheme", theme["name"], dry_run)
-    sync_label(api, note, "appThemeBase", theme["base"], dry_run)
+    if theme["base"] is not KEEP:
+        sync_label(api, note, "appThemeBase", theme["base"], dry_run)
 
 
 def main():
     here = Path(__file__).resolve().parent
-    p = argparse.ArgumentParser(description="Install the themes in this repository on a Trilium server.")
+    p = argparse.ArgumentParser(
+        description="Install Trilium themes (.css files) on a Trilium server.",
+        epilog="Examples:\n"
+               "  install_themes.py --server URL --token T                 # themes next to this script\n"
+               "  install_themes.py ~/my-themes --server URL --token T     # every .css in a folder\n"
+               "  install_themes.py ~/a ~/b/x.css --server URL --token T   # several folders and files\n"
+               "  install_themes.py ~/themes -r --base next --server URL --token T",
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("paths", nargs="*", metavar="FOLDER_OR_FILE",
+                   help="folders of themes and/or individual .css files (default: the folder this script is in)")
     p.add_argument("--server", required=True, help="Trilium server URL, e.g. https://trilium.example.com")
     p.add_argument("--token", default=os.environ.get("TRILIUM_ETAPI_TOKEN"),
                    help="ETAPI token (or set TRILIUM_ETAPI_TOKEN)")
-    p.add_argument("--themes-dir", default=str(here), help="folder holding the theme .css files")
+    p.add_argument("-r", "--recursive", action="store_true", help="also look in subfolders")
+    p.add_argument("--base", choices=["next", "next-light", "next-dark", "none"],
+                   help="#appThemeBase for themes whose file doesn't say; 'none' means Trilium's legacy base "
+                        "(default: legacy for new themes, unchanged for themes already installed)")
+    p.add_argument("--themes-dir", help=argparse.SUPPRESS)  # kept so older commands still work
     p.add_argument("--only", nargs="+", metavar="THEME", help="install just these themes, e.g. cupertino-dark")
     p.add_argument("--dry-run", action="store_true", help="show what would change without changing anything")
     args = p.parse_args()
@@ -191,15 +251,32 @@ def main():
     if not args.token:
         p.error("an ETAPI token is required: pass --token or set TRILIUM_ETAPI_TOKEN")
 
-    themes = [t for t in (read_theme(f) for f in sorted(Path(args.themes_dir).glob("*.css"))) if t]
+    sources = args.paths or ([args.themes_dir] if args.themes_dir else [str(here)])
+    default_base = KEEP if args.base is None else (None if args.base == "none" else args.base)
+    themes = [t for t in (read_theme(f, default_base) for f in collect_files(sources, args.recursive)) if t]
+
+    by_name = {}
+    for t in themes:
+        if t["name"] in by_name:
+            sys.exit(f"Two files would both install as theme '{t['name']}':\n"
+                     f"  {by_name[t['name']]['file']}\n  {t['file']}\nRename one of them and run again.")
+        by_name[t["name"]] = t
+
     if args.only:
         wanted = set(args.only)
-        missing = wanted - {t["name"] for t in themes}
+        missing = wanted - set(by_name)
         if missing:
-            p.error("unknown theme(s): " + ", ".join(sorted(missing)))
+            p.error("unknown theme(s): " + ", ".join(sorted(missing)) +
+                    ". Found: " + ", ".join(sorted(by_name)))
         themes = [t for t in themes if t["name"] in wanted]
     if not themes:
-        sys.exit(f"No theme files with an #appTheme header found in {args.themes_dir}")
+        sys.exit("No .css theme files found in: " + ", ".join(sources))
+
+    for t in themes:
+        if not t["from_header"]:
+            base_note = {KEEP: " (base unchanged if already installed, otherwise legacy)",
+                         None: " (legacy base)"}.get(t["base"], f" with #appThemeBase={t['base']}")
+            print(f"Note: {Path(t['file']).name} has no #appTheme header; installing it as '{t['name']}'" + base_note)
 
     api = Etapi(args.server, args.token)
     info = api.request("GET", "/app-info")

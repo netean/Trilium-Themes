@@ -26,10 +26,27 @@ Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium).
 
 The themes are stored as CSS notes under a **Trilium Themes** note at the top of the tree. Running the script again updates the existing theme notes instead of creating duplicates, so re-run it whenever you pull new versions.
 
+### Installing a folder of themes
+
+Point the script at any folder (or several folders and files) to install every `.css` theme in it, including themes you've downloaded from elsewhere:
+
+```bash
+python3 install_themes.py ~/Downloads/my-themes --server https://your-trilium-server --token YOUR_ETAPI_TOKEN
+python3 install_themes.py ~/themes/a ~/themes/b/night.css --server ... --token ...
+```
+
+- Themes from this repository keep the names and labels written at the top of each file.
+- Other `.css` files are installed under their file name, so `Ocean Breeze.css` becomes the theme `ocean-breeze`.
+- Those themes use Trilium's older (legacy) base unless you add `--base next`, `--base next-light` or `--base next-dark`. Most older community themes expect the legacy base. Re-running without `--base` leaves an installed theme's base as it was.
+- If two files would end up with the same theme name, the script stops and tells you which ones to rename.
+
 Options:
 
+- `-r` / `--recursive` also looks in subfolders.
+- `--base` sets the base for themes whose file doesn't specify one.
 - `--only cupertino-dark cupertino-light` installs just those themes.
 - `--dry-run` shows what would change without changing anything.
+- `--help` lists everything.
 
 ## Installing one theme by hand
 
