@@ -13,6 +13,11 @@
 :root,
 #trilium-app {
 
+    /* Fonts: always sans-serif (Inter ships with Trilium; system fonts as fallback) */
+    --main-font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --tree-font-family: var(--main-font-family);
+    --detail-font-family: var(--main-font-family);
+
     /*
      * ⚠️ NOTICE: This theme is currently in the beta stage of development.
      * The names and purposes of these CSS variables are subject to frequent changes.

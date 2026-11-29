@@ -61,19 +61,32 @@ SF Pro only shows on macOS and iOS. Other systems fall back to their own system 
 
 ## Previews
 
-`screenshots/` holds previews of each theme. They come from a mock-up page that uses the theme's own colours,
-not from a running copy of Trilium, so treat them as a guide to the palette rather than exact screenshots.
+Every theme in `trilium-themes-pack/`. These come from a mock-up page drawn with each theme's own colours and fonts on the matching Trilium base, not from a running copy of Trilium, so treat them as a guide to the look rather than exact screenshots.
 
-| Cupertino Light | Cupertino Dark |
+![All themes](screenshots/all-themes.png)
+
+### Cupertino and Default
+
+| | |
 |---|---|
-| ![](screenshots/cupertino-light.png) | ![](screenshots/cupertino-dark.png) |
-| **Cupertino Sandstone** | **Cupertino Verdigris** |
-| ![](screenshots/cupertino-sandstone.png) | ![](screenshots/cupertino-verdigris.png) |
-| **Default Light** | **Default Dark** |
-| ![](screenshots/default-light.png) | ![](screenshots/default-dark.png) |
+| **Cupertino Light** (`cupertino-light`) | **Cupertino Dark** (`cupertino-dark`) |
+| ![Cupertino Light](screenshots/cupertino-light.png) | ![Cupertino Dark](screenshots/cupertino-dark.png) |
+| **Cupertino Sandstone** (`cupertino-sandstone`) | **Cupertino Verdigris** (`cupertino-verdigris`) |
+| ![Cupertino Sandstone](screenshots/cupertino-sandstone.png) | ![Cupertino Verdigris](screenshots/cupertino-verdigris.png) |
+| **Default Light** (`default-light`) | **Default Dark** (`default-dark`) |
+| ![Default Light](screenshots/default-light.png) | ![Default Dark](screenshots/default-dark.png) |
 
-### Left-hand menu
+### Theme pack
 
-All four themes include a "Keep navigation icons visible" block at the end of the file. It makes sure the launcher bar and note-tree icons always show, and leaves icon fonts alone so custom icon packs keep working.
-
-![](screenshots/left-menu-comparison.png)
+| | |
+|---|---|
+| **Vellum & Ink (Light)** (`vellum-and-ink`) | **Celadon Mist (Light)** (`celadon-mist`) |
+| ![Vellum & Ink (Light)](screenshots/vellum-and-ink.png) | ![Celadon Mist (Light)](screenshots/celadon-mist.png) |
+| **Porcelain & Cobalt (Light)** (`porcelain-and-cobalt`) | **Obsidian & Amber (Dark)** (`obsidian-and-amber`) |
+| ![Porcelain & Cobalt (Light)](screenshots/porcelain-and-cobalt.png) | ![Obsidian & Amber (Dark)](screenshots/obsidian-and-amber.png) |
+| **Abyssal Biolume (Dark)** (`abyssal-biolume`) | **Velvet & Aubergine (Dark)** (`velvet-and-aubergine`) |
+| ![Abyssal Biolume (Dark)](screenshots/abyssal-biolume.png) | ![Velvet & Aubergine (Dark)](screenshots/velvet-and-aubergine.png) |
+| **Amber CRT Phosphor (1983) (Radical)** (`amber-crt-phosphor`) | **Neo-Brutalist Zine (Radical)** (`neo-brutalist-zine`) |
+| ![Amber CRT Phosphor (1983) (Radical)](screenshots/amber-crt-phosphor.png) | ![Neo-Brutalist Zine (Radical)](screenshots/neo-brutalist-zine.png) |
+| **Blueprint Cyanotype (Radical)** (`blueprint-cyanotype`) |  |
+| ![Blueprint Cyanotype (Radical)](screenshots/blueprint-cyanotype.png) |  |
