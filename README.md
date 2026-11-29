@@ -5,6 +5,8 @@ Custom themes for [Trilium Notes](https://github.com/TriliumNext/Trilium).
 |---|---|---|---|
 | `cupertino-light.css` | `cupertino-light` | `next-light` | Light theme modelled on the Obsidian [Cupertino](https://github.com/svnaxis/obsidian-cupertino) theme (macOS look) |
 | `cupertino-dark.css` | `cupertino-dark` | `next-dark` | Dark version of the same |
+| `cupertino-sandstone.css` | `cupertino-sandstone` | `next-light` | Cupertino with warm off-white paper tones, a terracotta accent and plum tags |
+| `cupertino-verdigris.css` | `cupertino-verdigris` | `next-dark` | Cupertino in deep blue-green, like weathered copper, with brass accents |
 | `default-light.css` | `default-light` | `next-light` | Every colour variable from Trilium's built-in light theme, ready to edit |
 | `default-dark.css` | `default-dark` | `next-dark` | Every colour variable from Trilium's built-in dark theme, ready to edit |
 
@@ -27,6 +29,8 @@ not from a running copy of Trilium, so treat them as a guide to the palette rath
 | Cupertino Light | Cupertino Dark |
 |---|---|
 | ![](screenshots/cupertino-light.png) | ![](screenshots/cupertino-dark.png) |
+| **Cupertino Sandstone** | **Cupertino Verdigris** |
+| ![](screenshots/cupertino-sandstone.png) | ![](screenshots/cupertino-verdigris.png) |
 | **Default Light** | **Default Dark** |
 | ![](screenshots/default-light.png) | ![](screenshots/default-dark.png) |
 
