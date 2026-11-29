@@ -1,10 +1,11 @@
 /* ============================================================================
  * Theme: Celadon Mist (Light)
+ * Base: Trilium's classic theme (no #appThemeBase label needed; this theme
+ *       uses the classic theme's variable names).
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=celadon-mist
- *   3. Add label: #appThemeBase=light
- *   4. Reload frontend (Ctrl+R) and select "celadon-mist" in Options -> Appearance.
+ *   3. Reload (Ctrl+R) and select "Celadon Mist (Light)" in Options -> Appearance -> Theme.
  * ============================================================================ */
 
 :root {
@@ -65,9 +66,9 @@
     --modal-background-color: #f5f8f6;
     --modal-backdrop-color: rgba(23, 36, 31, 0.35);
 
-    --scrollbar-border-color: #c7d6ce;
+    --scrollbar-thumb-color: #c7d6ce;
     --tooltip-background-color: #1d2b26;
-    --tooltip-text-color: #f5f8f6;
+    --tooltip-foreground-color: #f5f8f6;
     --mermaid-theme: forest;
 }
 
@@ -86,5 +87,12 @@
 }
 
 .fancytree-node.fancytree-active {
-    border-left: 3px solid #2b6e58;
+    box-shadow: inset 3px 0 0 #2b6e58;
+}
+
+/* Input borders (Trilium has no variable for these, so apply the colour directly) */
+.form-control,
+.form-select,
+textarea.form-control {
+    border-color: var(--input-border-color);
 }

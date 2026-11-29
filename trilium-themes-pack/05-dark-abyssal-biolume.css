@@ -1,10 +1,11 @@
 /* ============================================================================
  * Theme: Abyssal Biolume (Dark)
+ * Base: Trilium's classic theme (no #appThemeBase label needed; this theme
+ *       uses the classic theme's variable names).
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=abyssal-biolume
- *   3. Add label: #appThemeBase=dark
- *   4. Reload frontend (Ctrl+R) and select "abyssal-biolume" in Options -> Appearance.
+ *   3. Reload (Ctrl+R) and select "Abyssal Biolume (Dark)" in Options -> Appearance -> Theme.
  * ============================================================================ */
 
 :root {
@@ -65,10 +66,29 @@
     --modal-background-color: #0f1926;
     --modal-backdrop-color: rgba(4, 9, 15, 0.72);
 
-    --scrollbar-border-color: #213652;
+    --scrollbar-thumb-color: #213652;
     --tooltip-background-color: #16253b;
-    --tooltip-text-color: #e6f2ff;
+    --tooltip-foreground-color: #e6f2ff;
     --mermaid-theme: dark;
+
+    /* Dark-mode values the classic base would otherwise leave light */
+    --menu-background-color: #16253b;
+    --menu-text-color: #d8e6f2;
+    --menu-item-arrow-color: #6d89a6;
+    --dropdown-border-color: #1a293d;
+    --dropdown-shadow-opacity: 0.45;
+    --dropdown-item-icon-destructive-color: #e5735f;
+    --contextual-help-icon-color: #38e8c6;
+    --hover-item-border-color: transparent;
+    --active-item-border-color: transparent;
+    --active-tab-hover-background-color: #0b131e;
+    --inactive-tab-hover-background-color: #132133;
+    --input-focus-outline-color: #38e8c680;
+    --selection-background-color: #38e8c655;
+    --button-border-radius: 5px;
+    --native-titlebar-background: #00000000;
+    --calendar-coll-event-background-saturation: 30%;
+    --calendar-coll-event-background-lightness: 30%;
 }
 
 .note-detail-editable-text code,
@@ -80,5 +100,37 @@
 }
 
 .fancytree-node.fancytree-active {
-    border-left: 3px solid #38e8c6;
+    box-shadow: inset 3px 0 0 #38e8c6;
+}
+
+/* Input borders (Trilium has no variable for these, so apply the colour directly) */
+.form-control,
+.form-select,
+textarea.form-control {
+    border-color: var(--input-border-color);
+}
+
+/* Dark-mode fixes the classic base only applies to its own dark theme */
+body ::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+#left-pane .fancytree-node.tinted,
+.use-note-color {
+    --custom-color: var(--dark-theme-custom-color);
+}
+
+:root .reference-link,
+:root .reference-link:hover,
+.ck-content a.reference-link > span,
+.board-note {
+    color: var(--dark-theme-custom-color, inherit);
+}
+
+.excalidraw.theme--dark {
+    --theme-filter: invert(80%) hue-rotate(180deg) !important;
+}
+
+body .todo-list input[type="checkbox"]:not(:checked):before {
+    border-color: var(--muted-text-color) !important;
 }

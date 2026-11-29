@@ -1,10 +1,11 @@
 /* ============================================================================
  * Theme: Neo-Brutalist Zine (Radical)
+ * Base: Trilium's classic theme (no #appThemeBase label needed; this theme
+ *       uses the classic theme's variable names).
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=neo-brutalist-zine
- *   3. Add label: #appThemeBase=light
- *   4. Reload frontend (Ctrl+R) and select "neo-brutalist-zine" in Options -> Appearance.
+ *   3. Reload (Ctrl+R) and select "Neo-Brutalist Zine (Radical)" in Options -> Appearance -> Theme.
  * ============================================================================ */
 
 :root {
@@ -65,9 +66,9 @@
     --modal-background-color: #fffdf5;
     --modal-backdrop-color: rgba(10, 10, 10, 0.65);
 
-    --scrollbar-border-color: #0a0a0a;
+    --scrollbar-thumb-color: #0a0a0a;
     --tooltip-background-color: #0a0a0a;
-    --tooltip-text-color: #c4f000;
+    --tooltip-foreground-color: #c4f000;
     --mermaid-theme: default;
 }
 
@@ -81,7 +82,7 @@
 .tab-row-widget,
 .note-detail-pane,
 .btn,
-input,
+input.form-control,
 .modal-content {
     border: 2px solid #0a0a0a !important;
 }
@@ -100,7 +101,8 @@ input,
 
 .fancytree-node.fancytree-active {
     background-color: #c4f000 !important;
-    border: 2px solid #0a0a0a !important;
+    outline: 2px solid #0a0a0a;
+    outline-offset: -2px;
     box-shadow: 3px 3px 0px #0a0a0a;
     font-weight: 700;
 }
@@ -112,4 +114,11 @@ input,
     padding: 4px 12px;
     border: 2px solid #0a0a0a;
     box-shadow: 4px 4px 0px #0a0a0a;
+}
+
+/* Input borders (Trilium has no variable for these, so apply the colour directly) */
+.form-control,
+.form-select,
+textarea.form-control {
+    border-color: var(--input-border-color);
 }

@@ -1,10 +1,11 @@
 /* ============================================================================
  * Theme: Porcelain & Cobalt (Light)
+ * Base: Trilium's classic theme (no #appThemeBase label needed; this theme
+ *       uses the classic theme's variable names).
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=porcelain-and-cobalt
- *   3. Add label: #appThemeBase=light
- *   4. Reload frontend (Ctrl+R) and select "porcelain-and-cobalt" in Options -> Appearance.
+ *   3. Reload (Ctrl+R) and select "Porcelain & Cobalt (Light)" in Options -> Appearance -> Theme.
  * ============================================================================ */
 
 :root {
@@ -65,9 +66,9 @@
     --modal-background-color: #ffffff;
     --modal-backdrop-color: rgba(15, 23, 42, 0.4);
 
-    --scrollbar-border-color: #cbd5e1;
+    --scrollbar-thumb-color: #cbd5e1;
     --tooltip-background-color: #0f172a;
-    --tooltip-text-color: #f8fafc;
+    --tooltip-foreground-color: #f8fafc;
     --mermaid-theme: default;
 }
 
@@ -84,6 +85,13 @@
 }
 
 .fancytree-node.fancytree-active {
-    border-left: 3px solid #1d4ed8;
+    box-shadow: inset 3px 0 0 #1d4ed8;
     font-weight: 500;
+}
+
+/* Input borders (Trilium has no variable for these, so apply the colour directly) */
+.form-control,
+.form-select,
+textarea.form-control {
+    border-color: var(--input-border-color);
 }

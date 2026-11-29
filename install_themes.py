@@ -43,6 +43,7 @@ from pathlib import Path
 FOLDER_LABEL = "triliumThemesFolder"
 FOLDER_TITLE = "Trilium Themes"
 CSS_MIME = "text/css"
+VALID_BASES = {"next", "next-light", "next-dark"}
 KEEP = object()  # leave an installed theme's #appThemeBase as it is
 
 
@@ -247,6 +248,14 @@ def install(api, theme, folder_id, dry_run):
     sync_label(api, note, "appTheme", theme["name"], dry_run)
     if theme["base"] is not KEEP:
         sync_label(api, note, "appThemeBase", theme["base"], dry_run)
+    else:
+        # Trilium ignores any #appThemeBase other than next / next-light / next-dark,
+        # so tidy away invalid ones (e.g. "light" or "dark") left by earlier installs.
+        for a in labels_of(note, "appThemeBase"):
+            if a.get("value") not in VALID_BASES:
+                print(f"    remove #appThemeBase={a.get('value')} (Trilium doesn't recognise it)")
+                if not dry_run:
+                    api.delete_attribute(a["attributeId"])
 
 
 def main():
@@ -298,6 +307,10 @@ def main():
         sys.exit("No .css theme files found in: " + ", ".join(sources))
 
     for t in themes:
+        if t["base"] not in (None, KEEP) and t["base"] not in VALID_BASES:
+            print(f"Warning: {Path(t['file']).name} asks for #appThemeBase={t['base']}, which Trilium ignores "
+                  "(it only knows next, next-light and next-dark); installing it on the classic base without that label")
+            t["base"] = None
         if not t["from_header"]:
             base_note = {KEEP: " (base unchanged if already installed, otherwise legacy)",
                          None: " (legacy base)"}.get(t["base"], f" with #appThemeBase={t['base']}")

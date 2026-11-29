@@ -1,10 +1,11 @@
 /* ============================================================================
  * Theme: Vellum & Ink (Light)
+ * Base: Trilium's classic theme (no #appThemeBase label needed; this theme
+ *       uses the classic theme's variable names).
  * Setup in Trilium / TriliumNext:
  *   1. Create a Code Note (type: CSS) and paste this stylesheet.
  *   2. Add label: #appTheme=vellum-and-ink
- *   3. Add label: #appThemeBase=light
- *   4. Reload frontend (Ctrl+R) and select "vellum-and-ink" in Options -> Appearance.
+ *   3. Reload (Ctrl+R) and select "Vellum & Ink (Light)" in Options -> Appearance -> Theme.
  * ============================================================================ */
 
 :root {
@@ -65,9 +66,9 @@
     --modal-background-color: #fbf9f5;
     --modal-backdrop-color: rgba(35, 32, 28, 0.35);
 
-    --scrollbar-border-color: #d8d0c1;
+    --scrollbar-thumb-color: #d8d0c1;
     --tooltip-background-color: #23201c;
-    --tooltip-text-color: #fbf9f5;
+    --tooltip-foreground-color: #fbf9f5;
     --mermaid-theme: neutral;
 }
 
@@ -100,5 +101,12 @@
 }
 
 .fancytree-node.fancytree-active {
-    border-left: 3px solid #8c3b2b;
+    box-shadow: inset 3px 0 0 #8c3b2b;
+}
+
+/* Input borders (Trilium has no variable for these, so apply the colour directly) */
+.form-control,
+.form-select,
+textarea.form-control {
+    border-color: var(--input-border-color);
 }
