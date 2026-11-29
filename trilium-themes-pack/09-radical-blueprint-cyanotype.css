@@ -1,0 +1,101 @@
+/* ============================================================================
+ * Theme: Blueprint Cyanotype (Radical)
+ * Category: Radical
+ * Setup in Trilium / TriliumNext:
+ *   1. Create a Code Note (type: CSS) and paste this stylesheet.
+ *   2. Add label: #appTheme=blueprint-cyanotype
+ *   3. Add label: #appThemeBase=dark
+ *   4. Select "blueprint-cyanotype" in Options -> Appearance -> Theme (or reload).
+ * ============================================================================ */
+
+:root {
+    --theme-style: dark;
+
+    --main-font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    --main-font-size: 13.5px;
+    --tree-font-family: var(--main-font-family);
+    --tree-font-size: 12.5px;
+    --detail-font-family: "IBM Plex Sans", "Inter", sans-serif;
+    --detail-font-size: 15px;
+    --monospace-font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    --monospace-font-size: 13px;
+
+    /* Core Surfaces (Prussian Blueprint Blue) */
+    --main-background-color: #0b3d75;
+    --main-text-color: #f0f7ff;
+    --main-border-color: rgba(240, 247, 255, 0.35);
+
+    --accented-background-color: #083161;
+    --more-accented-background-color: #124d8f;
+
+    /* Navigation & Launcher */
+    --launcher-pane-background-color: #06264d;
+    --launcher-pane-text-color: #a6cbf5;
+    --left-pane-background-color: #093569;
+    --left-pane-text-color: #e1effe;
+
+    /* Active Tabs & Items */
+    --active-tab-background-color: #0b3d75;
+    --active-tab-text-color: #ffffff;
+    --inactive-tab-background-color: #072c57;
+    --inactive-tab-text-color: #9ec5f0;
+
+    --active-item-background-color: rgba(255, 255, 255, 0.18);
+    --active-item-text-color: #ffffff;
+    --hover-item-background-color: rgba(255, 255, 255, 0.1);
+    --hover-item-text-color: #ffffff;
+
+    /* Accents, Links & Buttons */
+    --primary-button-background-color: #ffffff;
+    --primary-button-text-color: #0b3d75;
+    --primary-button-border-color: #ffffff;
+
+    --button-background-color: #093569;
+    --button-text-color: #f0f7ff;
+    --button-border-color: rgba(255, 255, 255, 0.45);
+    --button-disabled-background-color: #072b54;
+    --button-disabled-text-color: #6b96c7;
+
+    --link-color: #93c5fd;
+    --muted-text-color: #9ec5f0;
+
+    /* Inputs & Modals */
+    --input-background-color: #072c57;
+    --input-text-color: #ffffff;
+    --input-border-color: rgba(255, 255, 255, 0.45);
+    --modal-background-color: #0b3d75;
+    --modal-backdrop-color: rgba(4, 20, 41, 0.75);
+
+    --scrollbar-border-color: rgba(255, 255, 255, 0.35);
+    --tooltip-background-color: #ffffff;
+    --tooltip-text-color: #0b3d75;
+    --mermaid-theme: dark;
+}
+
+/* Architectural Drafting Grid */
+.note-detail-pane {
+    background-color: #0b3d75;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+* {
+    border-radius: 0px !important;
+}
+
+.fancytree-node.fancytree-active {
+    border: 1px dashed #ffffff;
+    background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.note-detail-editable-text h1,
+.note-detail-editable-text h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    padding-bottom: 4px;
+}

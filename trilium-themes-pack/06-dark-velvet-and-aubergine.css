@@ -1,0 +1,81 @@
+/* ============================================================================
+ * Theme: Velvet & Aubergine (Dark)
+ * Category: Dark
+ * Setup in Trilium / TriliumNext:
+ *   1. Create a Code Note (type: CSS) and paste this stylesheet.
+ *   2. Add label: #appTheme=velvet-and-aubergine
+ *   3. Add label: #appThemeBase=dark
+ *   4. Select "velvet-and-aubergine" in Options -> Appearance -> Theme (or reload).
+ * ============================================================================ */
+
+:root {
+    --theme-style: dark;
+
+    --main-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --main-font-size: 14px;
+    --tree-font-family: var(--main-font-family);
+    --tree-font-size: 13.5px;
+    --detail-font-family: "Newsreader", Georgia, serif;
+    --detail-font-size: 16px;
+    --monospace-font-family: "JetBrains Mono", "Fira Code", monospace;
+    --monospace-font-size: 13px;
+
+    /* Core Surfaces */
+    --main-background-color: #17131c;
+    --main-text-color: #e7dff0;
+    --main-border-color: #2d2538;
+
+    --accented-background-color: #1f1926;
+    --more-accented-background-color: #2a2233;
+
+    /* Navigation & Launcher */
+    --launcher-pane-background-color: #120e17;
+    --launcher-pane-text-color: #9b8cad;
+    --left-pane-background-color: #1b1621;
+    --left-pane-text-color: #d4c8e0;
+
+    /* Active Tabs & Items */
+    --active-tab-background-color: #17131c;
+    --active-tab-text-color: #f3ebfa;
+    --inactive-tab-background-color: #201a26;
+    --inactive-tab-text-color: #8f80a1;
+
+    --active-item-background-color: #32243d;
+    --active-item-text-color: #e8a2c8;
+    --hover-item-background-color: #251e2e;
+    --hover-item-text-color: #f0e8f7;
+
+    /* Accents, Links & Buttons */
+    --primary-button-background-color: #c96b9e;
+    --primary-button-text-color: #17131c;
+    --primary-button-border-color: #ab5483;
+
+    --button-background-color: #241d2b;
+    --button-text-color: #dfd5e8;
+    --button-border-color: #3a2f47;
+    --button-disabled-background-color: #1c1621;
+    --button-disabled-text-color: #675a75;
+
+    --link-color: #e391be;
+    --muted-text-color: #9282a3;
+
+    /* Inputs & Modals */
+    --input-background-color: #1d1824;
+    --input-text-color: #e7dff0;
+    --input-border-color: #3a2f47;
+    --modal-background-color: #1d1824;
+    --modal-backdrop-color: rgba(10, 7, 13, 0.7);
+
+    --scrollbar-border-color: #3a2f47;
+    --tooltip-background-color: #2d2538;
+    --tooltip-text-color: #f3ebfa;
+    --mermaid-theme: dark;
+}
+
+.note-detail-editable-text {
+    line-height: 1.72;
+}
+
+.fancytree-node.fancytree-active {
+    border-left: 3px solid #e391be;
+}

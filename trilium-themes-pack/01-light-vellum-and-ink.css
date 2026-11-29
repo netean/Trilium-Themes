@@ -1,0 +1,98 @@
+/* ============================================================================
+ * Theme: Vellum & Ink (Light)
+ * Category: Light
+ * Setup in Trilium / TriliumNext:
+ *   1. Create a Code Note (type: CSS) and paste this stylesheet.
+ *   2. Add label: #appTheme=vellum-and-ink
+ *   3. Add label: #appThemeBase=light
+ *   4. Select "vellum-and-ink" in Options -> Appearance -> Theme (or reload).
+ * ============================================================================ */
+
+:root {
+    --theme-style: light;
+
+    --main-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --main-font-size: 14px;
+    --tree-font-family: var(--main-font-family);
+    --tree-font-size: 13.5px;
+    --detail-font-family: "Newsreader", "Literata", Georgia, "Times New Roman", serif;
+    --detail-font-size: 16px;
+    --monospace-font-family: "JetBrains Mono", "Fira Code", monospace;
+    --monospace-font-size: 13px;
+
+    /* Core Surfaces */
+    --main-background-color: #fbf9f5;
+    --main-text-color: #23201c;
+    --main-border-color: #e4ded3;
+
+    --accented-background-color: #f3efe6;
+    --more-accented-background-color: #e9e2d4;
+
+    /* Navigation & Launcher */
+    --launcher-pane-background-color: #efeae0;
+    --launcher-pane-text-color: #5c5449;
+    --left-pane-background-color: #f6f2ea;
+    --left-pane-text-color: #2f2a24;
+
+    /* Active Tabs & Items */
+    --active-tab-background-color: #fbf9f5;
+    --active-tab-text-color: #1f1c18;
+    --inactive-tab-background-color: #ede7db;
+    --inactive-tab-text-color: #6b6257;
+
+    --active-item-background-color: #e6dfd1;
+    --active-item-text-color: #1a1714;
+    --hover-item-background-color: #efe9dc;
+    --hover-item-text-color: #1f1c18;
+
+    /* Accents, Links & Buttons */
+    --primary-button-background-color: #8c3b2b;
+    --primary-button-text-color: #fbf9f5;
+    --primary-button-border-color: #753022;
+
+    --button-background-color: #f0ebe0;
+    --button-text-color: #2c2721;
+    --button-border-color: #d8d0c1;
+    --button-disabled-background-color: #f5f2eb;
+    --button-disabled-text-color: #9e9589;
+
+    --link-color: #8c3b2b;
+    --muted-text-color: #786f63;
+
+    /* Inputs & Modals */
+    --input-background-color: #ffffff;
+    --input-text-color: #23201c;
+    --input-border-color: #d6cec0;
+    --modal-background-color: #fbf9f5;
+    --modal-backdrop-color: rgba(35, 32, 28, 0.35);
+
+    --scrollbar-border-color: #d8d0c1;
+    --tooltip-background-color: #23201c;
+    --tooltip-text-color: #fbf9f5;
+    --mermaid-theme: neutral;
+}
+
+/* Editorial Polish */
+.note-detail-editable-text {
+    line-height: 1.72;
+    max-width: 74ch;
+}
+
+.note-detail-editable-text h1,
+.note-detail-editable-text h2,
+.note-detail-editable-text h3 {
+    color: #1a1714;
+    letter-spacing: -0.015em;
+}
+
+.note-detail-editable-text blockquote {
+    border-left: 3px solid #8c3b2b;
+    background-color: #f5f1e8;
+    padding: 10px 16px;
+    color: #4a433a;
+    border-radius: 0 4px 4px 0;
+}
+
+.fancytree-node.fancytree-active {
+    border-left: 3px solid #8c3b2b;
+}
