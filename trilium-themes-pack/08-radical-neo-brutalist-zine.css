@@ -1,0 +1,114 @@
+/* ============================================================================
+ * Theme: Neo-Brutalist Zine (Radical)
+ * Category: Radical
+ * Setup in Trilium / TriliumNext:
+ *   1. Create a Code Note (type: CSS) and paste this stylesheet.
+ *   2. Add label: #appTheme=neo-brutalist-zine
+ *   3. Add label: #appThemeBase=light
+ *   4. Select "neo-brutalist-zine" in Options -> Appearance -> Theme (or reload).
+ * ============================================================================ */
+
+:root {
+    --theme-style: light;
+
+    --main-font-family: "Space Grotesk", "Inter", "Arial Black", sans-serif;
+    --main-font-size: 14px;
+    --tree-font-family: "JetBrains Mono", monospace;
+    --tree-font-size: 12.5px;
+    --detail-font-family: "Space Grotesk", "Inter", sans-serif;
+    --detail-font-size: 15.5px;
+    --monospace-font-family: "JetBrains Mono", monospace;
+    --monospace-font-size: 13px;
+
+    /* Core Surfaces */
+    --main-background-color: #fffdf5;
+    --main-text-color: #0a0a0a;
+    --main-border-color: #0a0a0a;
+
+    --accented-background-color: #ffde59;
+    --more-accented-background-color: #ff5733;
+
+    /* Navigation & Launcher */
+    --launcher-pane-background-color: #ff5733;
+    --launcher-pane-text-color: #0a0a0a;
+    --left-pane-background-color: #f4f0e6;
+    --left-pane-text-color: #0a0a0a;
+
+    /* Active Tabs & Items */
+    --active-tab-background-color: #c4f000;
+    --active-tab-text-color: #0a0a0a;
+    --inactive-tab-background-color: #ffffff;
+    --inactive-tab-text-color: #0a0a0a;
+
+    --active-item-background-color: #c4f000;
+    --active-item-text-color: #0a0a0a;
+    --hover-item-background-color: #ffde59;
+    --hover-item-text-color: #0a0a0a;
+
+    /* Accents, Links & Buttons */
+    --primary-button-background-color: #ff5733;
+    --primary-button-text-color: #0a0a0a;
+    --primary-button-border-color: #0a0a0a;
+
+    --button-background-color: #ffffff;
+    --button-text-color: #0a0a0a;
+    --button-border-color: #0a0a0a;
+    --button-disabled-background-color: #e5e5e5;
+    --button-disabled-text-color: #666666;
+
+    --link-color: #d92b04;
+    --muted-text-color: #404040;
+
+    /* Inputs & Modals */
+    --input-background-color: #ffffff;
+    --input-text-color: #0a0a0a;
+    --input-border-color: #0a0a0a;
+    --modal-background-color: #fffdf5;
+    --modal-backdrop-color: rgba(10, 10, 10, 0.65);
+
+    --scrollbar-border-color: #0a0a0a;
+    --tooltip-background-color: #0a0a0a;
+    --tooltip-text-color: #c4f000;
+    --mermaid-theme: default;
+}
+
+/* Hard Edges, Thick Borders & Offset Shadows */
+* {
+    border-radius: 0px !important;
+}
+
+#left-pane,
+#launcher-pane,
+.tab-row-widget,
+.note-detail-pane,
+.btn,
+input,
+.modal-content {
+    border: 2px solid #0a0a0a !important;
+}
+
+.btn,
+.modal-content,
+.note-detail-editable-text blockquote {
+    box-shadow: 4px 4px 0px #0a0a0a !important;
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #0a0a0a !important;
+}
+
+.fancytree-node.fancytree-active {
+    background-color: #c4f000 !important;
+    border: 2px solid #0a0a0a !important;
+    box-shadow: 3px 3px 0px #0a0a0a;
+    font-weight: 700;
+}
+
+.note-detail-editable-text h1 {
+    background-color: #ffde59;
+    display: inline-block;
+    padding: 4px 12px;
+    border: 2px solid #0a0a0a;
+    box-shadow: 4px 4px 0px #0a0a0a;
+}

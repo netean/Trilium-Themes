@@ -1,0 +1,84 @@
+/* ============================================================================
+ * Theme: Abyssal Biolume (Dark)
+ * Category: Dark
+ * Setup in Trilium / TriliumNext:
+ *   1. Create a Code Note (type: CSS) and paste this stylesheet.
+ *   2. Add label: #appTheme=abyssal-biolume
+ *   3. Add label: #appThemeBase=dark
+ *   4. Select "abyssal-biolume" in Options -> Appearance -> Theme (or reload).
+ * ============================================================================ */
+
+:root {
+    --theme-style: dark;
+
+    --main-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --main-font-size: 14px;
+    --tree-font-family: var(--main-font-family);
+    --tree-font-size: 13.5px;
+    --detail-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --detail-font-size: 15px;
+    --monospace-font-family: "JetBrains Mono", "Fira Code", monospace;
+    --monospace-font-size: 13px;
+
+    /* Core Surfaces */
+    --main-background-color: #0b131e;
+    --main-text-color: #d8e6f2;
+    --main-border-color: #1a293d;
+
+    --accented-background-color: #101b2b;
+    --more-accented-background-color: #16253b;
+
+    /* Navigation & Launcher */
+    --launcher-pane-background-color: #070d14;
+    --launcher-pane-text-color: #6b88a6;
+    --left-pane-background-color: #0e1826;
+    --left-pane-text-color: #bdd1e6;
+
+    /* Active Tabs & Items */
+    --active-tab-background-color: #0b131e;
+    --active-tab-text-color: #38e8c6;
+    --inactive-tab-background-color: #101b2b;
+    --inactive-tab-text-color: #6d89a6;
+
+    --active-item-background-color: #132b38;
+    --active-item-text-color: #38e8c6;
+    --hover-item-background-color: #132133;
+    --hover-item-text-color: #e6f2ff;
+
+    /* Accents, Links & Buttons */
+    --primary-button-background-color: #14b89a;
+    --primary-button-text-color: #061317;
+    --primary-button-border-color: #0f947c;
+
+    --button-background-color: #132133;
+    --button-text-color: #cde0f2;
+    --button-border-color: #213652;
+    --button-disabled-background-color: #0e1826;
+    --button-disabled-text-color: #496380;
+
+    --link-color: #38e8c6;
+    --muted-text-color: #6d89a6;
+
+    /* Inputs & Modals */
+    --input-background-color: #0f1926;
+    --input-text-color: #d8e6f2;
+    --input-border-color: #213652;
+    --modal-background-color: #0f1926;
+    --modal-backdrop-color: rgba(4, 9, 15, 0.72);
+
+    --scrollbar-border-color: #213652;
+    --tooltip-background-color: #16253b;
+    --tooltip-text-color: #e6f2ff;
+    --mermaid-theme: dark;
+}
+
+.note-detail-editable-text code {
+    background-color: #122436;
+    color: #5eead4;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.fancytree-node.fancytree-active {
+    border-left: 3px solid #38e8c6;
+}
